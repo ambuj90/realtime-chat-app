@@ -1,0 +1,310 @@
+/* ============================================================
+   chat.css — Chat Interface Styles
+   ============================================================ */
+
+/* ─── Chat Header ─── */
+.chat-header {
+  height: var(--header-height);
+  padding: 0 var(--space-lg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.chat-header-info h3 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+.chat-header-status {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.chat-header-status .online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  margin-right: 4px;
+}
+
+/* ─── No Room Selected ─── */
+.chat-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--text-light);
+  gap: var(--space-md);
+}
+
+.chat-empty-icon {
+  font-size: 4rem;
+}
+
+.chat-empty h3 {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+}
+
+.chat-empty p {
+  font-size: var(--font-size-sm);
+}
+
+/* ─── Message List ─── */
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.message-list-loading {
+  text-align: center;
+  padding: var(--space-md);
+  color: var(--text-light);
+  font-size: var(--font-size-sm);
+}
+
+.load-more-btn {
+  text-align: center;
+  padding: var(--space-sm);
+}
+
+.load-more-btn button {
+  color: var(--primary);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+}
+
+.load-more-btn button:hover {
+  background: var(--primary-light);
+}
+
+/* ─── Message Bubble ─── */
+.message-wrapper {
+  display: flex;
+  gap: var(--space-sm);
+  max-width: 75%;
+  align-items: flex-start;
+}
+
+.message-wrapper.own {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.message-bubble {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  position: relative;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.message-bubble.other {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-top-left-radius: 4px;
+}
+
+.message-bubble.own {
+  background: var(--primary);
+  color: white;
+  border-top-right-radius: 4px;
+}
+
+.message-sender {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.message-bubble.own .message-sender {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.message-text {
+  font-size: var(--font-size-sm);
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: 4px;
+}
+
+.message-time {
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.message-edited {
+  font-size: 0.6rem;
+  opacity: 0.5;
+  font-style: italic;
+}
+
+/* ─── Message Actions (hover) ─── */
+.message-wrapper:hover .message-actions {
+  opacity: 1;
+}
+
+.message-actions {
+  opacity: 0;
+  display: flex;
+  gap: 2px;
+  align-self: center;
+  transition: opacity var(--transition-fast);
+}
+
+.message-actions button {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  transition: all var(--transition-fast);
+}
+
+.message-actions button:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.message-actions button.delete:hover {
+  background: var(--error-light);
+  color: var(--error);
+}
+
+/* ─── Typing Indicator ─── */
+.typing-indicator {
+  padding: var(--space-xs) var(--space-lg);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-light);
+  animation: typingBounce 1.4s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+
+/* ─── Message Input ─── */
+.message-input-container {
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.message-input-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+}
+
+.message-input-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+}
+
+.message-input-form input:focus {
+  box-shadow: none;
+  outline: none;
+}
+
+.send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.send-btn:hover {
+  background: var(--primary-hover);
+}
+
+.send-btn:disabled {
+  background: var(--bg-tertiary);
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+/* ─── Date Separator ─── */
+.date-separator {
+  text-align: center;
+  padding: var(--space-sm) 0;
+  position: relative;
+}
+
+.date-separator span {
+  background: var(--bg-primary);
+  padding: 0 var(--space-md);
+  font-size: var(--font-size-xs);
+  color: var(--text-light);
+  position: relative;
+  z-index: 1;
+}
+
+.date-separator::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border-color);
+}
